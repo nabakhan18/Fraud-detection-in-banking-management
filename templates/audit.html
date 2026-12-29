@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block body %}
+<h4>Audit Log <small class="text-muted fs-6">(filled automatically by triggers)</small></h4>
+<div class="card p-3"><table class="table table-sm"><thead><tr><th>ID</th><th>Time</th><th>Table</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.log_id }}</td><td>{{ r.changed_at }}</td><td>{{ r.table_name }}</td><td>{{ r.action }}</td><td>{{ r.record_id }}</td><td>{{ r.details }}</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}
