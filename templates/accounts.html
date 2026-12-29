@@ -1,6 +1,0 @@
-{% extends 'base.html' %}{% block body %}
-<h4>Accounts</h4><div class="card p-3"><table class="table align-middle"><thead><tr><th>Account</th><th>Customer</th><th>City</th><th>Type</th><th class="text-end">Balance</th><th>Status</th><th></th></tr></thead><tbody>
-{% for a in rows %}<tr><td>{{ a.account_no }}</td><td>{{ a.full_name }}</td><td>{{ a.city }}</td><td>{{ a.account_type }}</td><td class="text-end">{{ a.balance|money }}</td>
-<td><span class="badge bg-{{ 'success' if a.status=='ACTIVE' else 'danger' }}">{{ a.status }}</span></td>
-<td>{% if a.status=='FROZEN' %}<form method="post" action="{{ url_for('unfreeze', aid=a.account_id) }}"><button class="btn btn-sm btn-outline-success">Unfreeze</button></form>{% endif %}</td></tr>{% endfor %}
-</tbody></table></div>{% endblock %}
